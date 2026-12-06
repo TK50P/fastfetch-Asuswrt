@@ -12,7 +12,7 @@ Official upstream Fastfetch binaries are compiled against newer `glibc` versions
 ## Screenshot
 
 <!-- Replace the placeholder path below with your screenshot file -->
-![Fastfetch on Asuswrt-Merlin](screenshots/asuswrt-example.fadfsadfsdfpng)
+![Fastfetch on Asuswrt-Merlin](screenshots/asuswrt-example.png)
 
 ## Tested Environment
 
