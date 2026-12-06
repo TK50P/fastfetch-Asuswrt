@@ -15,7 +15,7 @@
 #ifdef __linux__
 #include <linux/ethtool.h>
 #include <linux/sockios.h>
-#include <linux/if.h>
+// #include <linux/if.h>
 #endif
 
 #if defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__APPLE__) || defined(__NetBSD__)
@@ -48,9 +48,15 @@ static const FFLocalIpNIFlag niFlagOptions[] = {
     { IFF_PORTSEL, "PORTSEL" },
     { IFF_AUTOMEDIA, "AUTOMEDIA" },
     { IFF_DYNAMIC, "DYNAMIC" },
+#ifdef IFF_LOWER_UP
     { IFF_LOWER_UP, "LOWER_UP" },
+#endif
+#ifdef IFF_DORMANT
     { IFF_DORMANT, "DORMANT" },
+#endif
+#ifdef IFF_ECHO
     { IFF_ECHO, "ECHO" },
+#endif
 #endif
 #if defined(__FreeBSD__) || defined(__APPLE__) || defined(__OpenBSD__) || defined(__NetBSD__)
     { IFF_OACTIVE, "OACTIVE" },
