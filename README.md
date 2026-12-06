@@ -45,6 +45,22 @@ Verify the installation:
 fastfetch
 ```
 
+## Asuswrt-Merlin Custom Configuration
+
+On Asuswrt-Merlin, `fastfetch` checks `/root/fastfetch/config.jsonc` and `/etc/fastfetch/config.jsonc` by default (rather than `~/.config/fastfetch/`). Because `/root` resides in RAM and resets on reboot, store your configuration persistently on your Entware USB drive under `/opt/etc/fastfetch/` and symlink it:
+
+1. **Install the included `asuswrt-merlin.jsonc` preset** (which displays your ASUS router model, Asuswrt-Merlin firmware version, Entware package count, CPU temperature, and LAN IP while hiding your public WAN IP):
+   ```sh
+   mkdir -p /opt/etc/fastfetch
+   curl -L -o /opt/etc/fastfetch/config.jsonc https://raw.githubusercontent.com/TK50P/fastfetch-Asuswrt/main/presets/asuswrt-merlin.jsonc
+   ln -sfn /opt/etc/fastfetch /root/fastfetch
+   ```
+
+2. **Persist the symlink across reboots** via `/jffs/configs/profile.add`:
+   ```sh
+   echo 'ln -sfn /opt/etc/fastfetch /root/fastfetch' >> /jffs/configs/profile.add
+   ```
+
 ## Build from Source (On Router via Entware)
 
 If you want to compile `fastfetch` directly on your router (a USB drive with a swap file enabled via `amtm` is recommended):
@@ -70,23 +86,21 @@ If you want to compile `fastfetch` directly on your router (a USB drive with a s
    make install
    ```
 
+   *(Note: If you use Zsh / Oh My Zsh, run `chmod -R 755 /opt/share/zsh` after `make install` to prevent insecure directory warnings.)*
+
 ## Usage
 
 * Run with default configuration:
   ```sh
   fastfetch
   ```
+* Run with a specific configuration file:
+  ```sh
+  fastfetch -c /opt/etc/fastfetch/config.jsonc
+  ```
 * Run with all supported modules:
   ```sh
   fastfetch -c all.jsonc
-  ```
-* Generate a custom configuration file (`~/.config/fastfetch/config.jsonc`):
-  ```sh
-  fastfetch --gen-config
-  ```
-* Hide public/local IP output:
-  ```sh
-  fastfetch -s title:separator:host:kernel:uptime:shell:terminal:cpu:memory:swap:disk:locale:break:colors
   ```
 
 For full configuration and module documentation, see the upstream [Fastfetch Wiki](https://github.com/fastfetch-cli/fastfetch/wiki).
